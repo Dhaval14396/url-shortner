@@ -1,0 +1,216 @@
+@import "tw-animate-css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Duolingo Brand Palette */
+  --color-duo-green: #58CC02;
+  --color-duo-green-dark: #58A700;
+  --color-duo-green-light: #89E219;
+
+  --color-duo-blue: #1CB0F6;
+  --color-duo-blue-dark: #1899D6;
+  --color-duo-blue-deep: #2B70C9;
+
+  --color-duo-red: #FF4B4B;
+  --color-duo-red-dark: #EA2B2B;
+
+  --color-duo-orange: #FF9600;
+  --color-duo-orange-dark: #CC7900;
+
+  --color-duo-yellow: #FFC800;
+  --color-duo-yellow-dark: #E5B400;
+
+  --color-duo-purple: #CE82FF;
+  --color-duo-purple-dark: #A568CC;
+
+  /* Neutrals */
+  --color-snow: #FFFFFF;
+  --color-polar: #F7F7F7;
+  --color-swan: #E5E5E5;
+  --color-swan-dark: #CECECE;
+  --color-hare: #AFAFAF;
+  --color-wolf: #777777;
+  --color-eel: #4B4B4B;
+
+  /* Feedback Tints */
+  --color-tint-success-bg: #D7FFB8;
+  --color-tint-success-border: #58CC02;
+  --color-tint-success-text: #58A700;
+
+  --color-tint-error-bg: #FFDFE0;
+  --color-tint-error-border: #FF4B4B;
+  --color-tint-error-text: #EA2B2B;
+
+  --color-tint-info-bg: #DDF4FF;
+  --color-tint-info-border: #84D8FF;
+  --color-tint-info-text: #1899D6;
+
+  --color-tint-warning-bg: #FFF0C7;
+  --color-tint-warning-border: #FFC800;
+  --color-tint-warning-text: #CC7900;
+
+  /* Tactile 3D Shadow Tokens */
+  --shadow-duo-green: 0 4px 0 #58A700;
+  --shadow-duo-green-sm: 0 3px 0 #58A700;
+  --shadow-duo-blue: 0 4px 0 #1899D6;
+  --shadow-duo-blue-sm: 0 3px 0 #1899D6;
+  --shadow-duo-red: 0 4px 0 #EA2B2B;
+  --shadow-duo-orange: 0 4px 0 #CC7900;
+  --shadow-duo-orange-sm: 0 2px 0 #CC7900;
+  --shadow-duo-secondary: 0 4px 0 #CECECE;
+  --shadow-duo-secondary-sm: 0 2px 0 #CECECE;
+  --shadow-duo-card: 0 4px 0 #E5E5E5;
+  --shadow-duo-card-sm: 0 3px 0 #E5E5E5;
+  --shadow-duo-card-lg: 0 8px 0 #E5E5E5;
+  --shadow-duo-info: 0 2px 0 #84D8FF;
+  --shadow-duo-info-lg: 0 8px 0 #84D8FF;
+
+  /* Semantic Aliases */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Legacy aliases mapped to tokens */
+  --color-surface: #F7F7F7;
+  --color-text: #4B4B4B;
+  --color-text-muted: #777777;
+  --color-textMuted: #777777;
+  --color-primary-hover: #58A700;
+  --color-primaryHover: #58A700;
+  --color-success: #58CC02;
+  --color-error: #FF4B4B;
+  --color-link: #1CB0F6;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #4B4B4B;
+  --card: #FFFFFF;
+  --card-foreground: #4B4B4B;
+  --popover: #FFFFFF;
+  --popover-foreground: #4B4B4B;
+  --primary: #58CC02;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F7F7F7;
+  --secondary-foreground: #1CB0F6;
+  --muted: #F7F7F7;
+  --muted-foreground: #777777;
+  --accent: #DDF4FF;
+  --accent-foreground: #1899D6;
+  --destructive: #FF4B4B;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --ring: #1CB0F6;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* 3D Tactile Button Utility Shadows */
+.duo-btn-green {
+  background-color: #58CC02;
+  color: #FFFFFF;
+  border-color: #58CC02;
+  box-shadow: 0 4px 0 #58A700;
+}
+.duo-btn-green:hover {
+  filter: brightness(1.05);
+}
+.duo-btn-green:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #58A700;
+}
+
+.duo-btn-blue {
+  background-color: #1CB0F6;
+  color: #FFFFFF;
+  border-color: #1CB0F6;
+  box-shadow: 0 4px 0 #1899D6;
+}
+.duo-btn-blue:hover {
+  filter: brightness(1.05);
+}
+.duo-btn-blue:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #1899D6;
+}
+
+.duo-btn-secondary {
+  background-color: #FFFFFF;
+  color: #1CB0F6;
+  border-color: #E5E5E5;
+  box-shadow: 0 4px 0 #CECECE;
+}
+.duo-btn-secondary:hover {
+  background-color: #F7F7F7;
+}
+.duo-btn-secondary:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #CECECE;
+}
+
+.duo-btn-destructive {
+  background-color: #FF4B4B;
+  color: #FFFFFF;
+  border-color: #FF4B4B;
+  box-shadow: 0 4px 0 #EA2B2B;
+}
+.duo-btn-destructive:hover {
+  filter: brightness(1.05);
+}
+.duo-btn-destructive:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #EA2B2B;
+}
+
+/* Tactile Card Raise */
+.duo-card-clickable {
+  box-shadow: 0 4px 0 #E5E5E5;
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out, background-color 150ms ease-out;
+}
+.duo-card-clickable:hover {
+  background-color: #F7F7F7;
+}
+.duo-card-clickable:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #E5E5E5;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
